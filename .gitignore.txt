@@ -1,0 +1,17 @@
+# Ignore Eclipse/STS metadata
+.metadata/
+*.launch
+.settings/
+bin/
+tmp/
+
+# Ignore build outputs
+target/
+build/
+
+# Ignore OS junk
+.DS_Store
+Thumbs.db
+
+# Ignore logs
+*.log
