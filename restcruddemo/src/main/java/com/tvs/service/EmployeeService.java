@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.tvs.entity.Employee;
+import com.tvs.exception.IdNotFoundException;
 import com.tvs.exception.InValidAgeException;
 import com.tvs.repository.EmployeeRepository;
 
@@ -31,6 +32,46 @@ public class EmployeeService implements IEmployeeService {
 	@Override
 	public List<Employee> viewAllEmployee() {
 		return employeeRepository.findAll();
+	}
+
+
+
+	@Override
+	public Employee findEmployeeById(int id) {
+		  
+		 return  employeeRepository.findById(id).orElseThrow(()->new IdNotFoundException("no id present"));
+	}
+
+
+
+	@Override
+	public String deleteEmployeeById(int id) {
+		     
+		Employee emp=  employeeRepository.findById(id).orElseThrow(()->new IdNotFoundException("no id present to delete"));
+		 employeeRepository.delete(emp);   
+		
+		return "employee deleted with "+ id + " sucessfully";
+	}
+
+
+
+	@Override
+	public Employee updateEmployeeById(int id, Employee employee) {
+		Employee emp=  employeeRepository.findById(id).orElseThrow(()->new IdNotFoundException("no id present to delete"));
+        
+		if(employee.getSalary()<=emp.getSalary())
+			throw new RuntimeException("Salary cannot be decreased");
+		
+		
+		emp.setName(employee.getName());
+        emp.setDept(employee.getDept());
+        
+        emp.setSalary(employee.getSalary());
+        emp.setAge(employee.getAge());
+        
+        
+		
+		return employeeRepository.save(emp);
 	}
 
 }

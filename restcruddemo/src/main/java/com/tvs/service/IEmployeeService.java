@@ -8,5 +8,8 @@ public interface IEmployeeService {
 
 	   Employee addEmployee(Employee employee);
 	   List<Employee> viewAllEmployee();
+	   Employee findEmployeeById(int id);
+	   String deleteEmployeeById(int id);
+	   Employee updateEmployeeById(int id,Employee employee);
 	   
 }

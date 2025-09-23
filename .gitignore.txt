@@ -1,17 +1,57 @@
-# Ignore Eclipse/STS metadata
+# ======================================================
+# IDE & Editor Settings
+# ======================================================
+
+# Eclipse / Spring Tool Suite (STS)
 .metadata/
 *.launch
 .settings/
 bin/
 tmp/
 
-# Ignore build outputs
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+out/
+
+# VS Code
+.vscode/
+
+# SonarLint plugin cache
+.sonarlint/
+
+# ======================================================
+# Build Outputs
+# ======================================================
 target/
 build/
+dist/
+.gradle/
+.mvn/
 
-# Ignore OS junk
+# ======================================================
+# Logs & Temp Files
+# ======================================================
+*.log
+*.tmp
+*.swp
+*.bak
+
+# ======================================================
+# OS-specific junk files
+# ======================================================
 .DS_Store
 Thumbs.db
+ehthumbs.db
+Desktop.ini
 
-# Ignore logs
-*.log
+# ======================================================
+# Other
+# ======================================================
+# Ignore Maven wrapper jar (optional, if using wrapper)
+.mvn/wrapper/maven-wrapper.jar
+
+# Ignore environment / config overrides
+*.env
+
