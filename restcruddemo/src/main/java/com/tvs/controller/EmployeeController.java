@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.service.annotation.PutExchange;
 
@@ -18,6 +19,7 @@ import com.tvs.exception.InValidAgeException;
 import com.tvs.service.IEmployeeService;
 
 @RestController
+@RequestMapping("/api/v1/")
 public class EmployeeController {
 
 	@Autowired
@@ -58,11 +60,9 @@ public class EmployeeController {
 	}
 	
 	
-	@ExceptionHandler(InValidAgeException.class)
-	public String displayMsgForAge(InValidAgeException exception)
-	{
-		return "Exception Occured :" + exception.getMessage() ;
-	}
+	
+	
+	
 	
 	
 	

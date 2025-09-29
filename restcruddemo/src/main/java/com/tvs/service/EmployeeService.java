@@ -9,6 +9,7 @@ import com.tvs.entity.Employee;
 import com.tvs.exception.IdNotFoundException;
 import com.tvs.exception.InValidAgeException;
 import com.tvs.repository.EmployeeRepository;
+import com.tvs.util.AppConstant;
 
 @Service
 public class EmployeeService implements IEmployeeService {
@@ -21,7 +22,7 @@ public class EmployeeService implements IEmployeeService {
 	public Employee addEmployee(Employee employee) {
 		 if(employee.getAge()<22)
 		 {
-		    throw new InValidAgeException("age is less");
+		    throw new InValidAgeException(AppConstant.INVALID_AGE_MESSAGE);
 		 }
 		
 		return employeeRepository.save(employee);
@@ -39,7 +40,7 @@ public class EmployeeService implements IEmployeeService {
 	@Override
 	public Employee findEmployeeById(int id) {
 		  
-		 return  employeeRepository.findById(id).orElseThrow(()->new IdNotFoundException("no id present"));
+		 return  employeeRepository.findById(id).orElseThrow(()->new IdNotFoundException(AppConstant.ID_NOT_FOUND_MSG));
 	}
 
 
@@ -47,10 +48,10 @@ public class EmployeeService implements IEmployeeService {
 	@Override
 	public String deleteEmployeeById(int id) {
 		     
-		Employee emp=  employeeRepository.findById(id).orElseThrow(()->new IdNotFoundException("no id present to delete"));
+		Employee emp=  employeeRepository.findById(id).orElseThrow(()->new IdNotFoundException(AppConstant.ID_NOT_FOUND_MSG));
 		 employeeRepository.delete(emp);   
 		
-		return "employee deleted with "+ id + " sucessfully";
+		return AppConstant.EMPLOYEE_DELETE_MSG + id;
 	}
 
 
